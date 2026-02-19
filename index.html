@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        header{
+            background-color: rgb(21, 119, 217);
+            height: 80px;
+          color: floralwhite;
+
+       
+
+
+        }
+
+        /* .container{
+            background-color: rgb(219, 241, 241);
+            height: 900px;
+
+
+
+        } */
+
+        .div{
+            background-color: white;
+            box-shadow: 2px 2px 5px gray;
+            height: 300px;
+            width: 350px;
+            border-radius: 10px;
+            margin-left:70px;
+            padding: 20px;
+            margin-top: 50px;
+           
+        }
+        .div1{
+            background-color: lightblue;
+            height: 80px;
+            border-radius: 5px;
+            padding: 10px;
+        }
+
+        .btn{
+            background-color: rgb(28, 163, 247);
+            height: 30px;
+            width: 330px;
+            border-radius: 5px;
+        }
+         .div2{
+            background-color: white;
+            box-shadow: 2px 2px 5px gray;
+            height: 200px;
+            width: 450px;
+            border-radius: 10px;
+            margin-left:650px;
+            padding: 20px;
+            margin-top:-330px;
+          
+         
+           
+        }
+        .btn1{
+            margin-left: 300px;
+           margin-top:px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+  <b>DIGITAL DUKAN</b>
+</header>
+
+<div class="container">
+  <div class="div">
+    <h3>ADD NEW ITEM</h3>
+
+    <input type="text" id="name" placeholder="Product name">
+    <br><br>
+
+    <input type="number" id="price" placeholder="Price">
+    <br><br>
+
+    <button class="btn" onclick="addProduct()">Save to inventory</button>
+    <br><br>
+
+    <div class="div1">
+      <p>
+        TOTAL INVENTORY VALUE <br>
+        ₹<span id="total">0</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="div2">
+    <h1>Inventory List</h1>
+
+    <table  width="100%">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="data"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const API = "http://localhost:3000";
+
+function loadProduct() {
+  fetch(API + "/getprice")
+    .then(res => res.json())
+    .then(data => {
+      let rows = "";
+      let total = 0;
+
+      data.forEach(p => {
+        total += Number(p.price);
+
+        rows += `
+          <tr>
+            <td>${p.name}</td>
+            <td>₹${p.price}</td>
+            <td>
+              <button onclick="updatePrice('${p._id}', ${p.price})">Update</button>
+              <button onclick="deleteProduct('${p._id}')">Delete</button>
+            </td>
+          </tr>
+        `;
+      });
+
+      document.getElementById("data").innerHTML = rows;
+      document.getElementById("total").innerText = total;
+    });
+}
+
+
+function addProduct() {
+  const name = document.getElementById("name").value;
+  const price = document.getElementById("price").value;
+
+  if (!name || !price) {
+    alert("Please enter name and price");
+    return;
+  }
+
+  fetch(API + "/addprice", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, price })
+  })
+  .then(() => {
+    document.getElementById("name").value = "";
+    document.getElementById("price").value = "";
+    loadProduct();
+  });
+}
+
+
+function updatePrice(id, oldPrice) {
+  const newPrice = prompt("Enter New Price", oldPrice);
+
+  if (newPrice) {
+    fetch(API + "/updateprice/" + id, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ price: newPrice })
+    })
+    .then(() => loadProduct());
+  }
+}
+
+
+
+</script>
+</body>
+</html>

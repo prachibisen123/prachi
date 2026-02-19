@@ -1,0 +1,21 @@
+h1{
+    color: rgb(5, 32, 32);
+    font-size:bold;
+}
+
+button{
+    height: 40px;
+    border: 2px solid black;
+    width: 150px;
+    background-color: rgb(161, 190, 246);
+    color: rgb(11, 11, 22);
+    border-radius: 6px;
+}
+body{
+    background-color: rgb(217, 222, 224);
+    height: 250px;
+   font-family: sans-serif;
+   padding: 140px;
+   padding-left: 600px;
+    width: 300px;
+}

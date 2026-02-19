@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    
+    <h1>All courses</h1>
+    <button onclick="getcourse()">show course</button>
+    <ul id ="list">
+
+    </ul>
+
+    <script>
+            // -----------------------------
+            //  1. GET API(Read Coourse)
+            //  ----------------------------
+        async function getcourse(){
+            let res = await fetch("http://localhost:3000/getcourse")
+            let data = await res.json()
+            let list =""
+            data.forEach(element => {
+                // console.log(element.name);
+
+                list += `<li> ${element.name} </li>`
+                
+                
+            });
+            document.querySelector("#list").innerHTML = list
+        }
+            // ---------------------------
+            //   2.POST API(Add Course)
+            //  --------------------------
+         async function addcourse() {
+            const name =
+           document.querySelector("#courseName").value;
+
+             if(!name){
+              alert("please enter course name");
+               return;
+           }
+             await fetch (" ",{
+                method:"POST",
+                 header:{
+                     "Content-Type":"application/json"
+                },
+              body:JSON.stringify({name})
+           }),
+           document.querySelector("#courseName").value = "";
+         getcourse();
+         }
+         
+        //    -----------------------------
+        //    3.DELETE API(Delete Course)
+        //    ------------------------------
+         async function deletecourse(id) {
+            if (confirm("pakka delete krna hai?")){
+                await
+                fetch("http://localhost:3000/deletecourse/698087f6b97c6095aa8d2932 ",{
+                    method:"DELETE"
+                });
+                getcourse();
+            }
+
+            
+         }
+            //  --------------------------------
+            //   4.UPDATE API(Update Course)
+            //  --------------------------------
+
+         async function updatecourse(id) {
+            const newname = prompt("enter new course");
+            if(newName){
+                await
+                fetch("http://localhost:3000/updatecourse/697cafe997cfeff13dfe8666",{
+                    method:"PUT",
+                    headers:{
+                        "Content-Type":"aqpplication/json"
+                    },
+                    body:JSON.stringify({name:newName})
+                });
+
+                getcourse();
+            }
+            
+         }
+    </script>
+</body>
+</html>
